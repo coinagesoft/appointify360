@@ -26,6 +26,10 @@ export const metadata: Metadata = {
   },
   description:
     "Manage appointments, patients, doctors, prescriptions, medicines, payments and follow-ups in one clinic management platform.",
+  icons: {
+    icon: "/logoAppointify.png",
+    apple: "/logoAppointify.png",
+  },
   openGraph: {
     title: "Appointify360 - Complete Clinic Management Software",
     description:

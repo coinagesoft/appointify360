@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Footer() {
   return (
@@ -7,7 +8,9 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <Link className="brand" href="/">
-              <span className="brand-mark"><small>A</small></span>
+              <span className="brand-mark">
+                <Image src="/logoAppointify.png" alt="" width={48} height={48} />
+              </span>
               <span className="brand-copy">
                 <strong>Appointify360</strong>
                 <small>Clinic Management Software</small>

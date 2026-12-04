@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
+import FeaturePreview, { type FeaturePreviewType } from "@/components/FeaturePreview";
 
 const features: Record<string,{title:string;description:string;bullets:string[]}>={
  appointments:{title:"Appointment Management",description:"Coordinate every appointment from booking to status updates and rescheduling.",bullets:["Online and offline booking","Date and calendar views","Rescheduling and cancellation","Confirmed, completed, cancelled and no-show statuses","Doctor assignment and consultation location","Configurable available slots"]},
@@ -13,6 +14,18 @@ const features: Record<string,{title:string;description:string;bullets:string[]}
  reminders:{title:"Automated Reminders",description:"Support timely appointments and follow-ups with configurable reminder infrastructure.",bullets:["Configurable reminder intervals","Email reminder infrastructure","WhatsApp notification capabilities","Appointment reminder scheduling","Quiet-hour settings","Follow-up reminders"]},
  availability:{title:"Availability Management",description:"Control doctor schedules, unavailable time and appointment slot duration.",bullets:["Weekly schedules","Appointment slot duration","Buffer time","Doctor-specific schedules","Full-day unavailability","Specific blocked slots"]},
  analytics:{title:"Analytics & Dashboard",description:"Use operational summaries to review clinic activity.",bullets:["Appointment overview","Patient statistics","Revenue statistics","Appointment status breakdown","Payment overview","Filterable admin views"]},
+};
+const previewTypes: Record<string, FeaturePreviewType> = {
+  appointments: "appointments",
+  patients: "patients",
+  staff: "staff",
+  prescriptions: "prescriptions",
+  medicines: "medicines",
+  payments: "payments",
+  calendar: "appointments",
+  reminders: "appointments",
+  availability: "staff",
+  analytics: "payments",
 };
 
 export function generateStaticParams(){return Object.keys(features).map(slug=>({slug}))}
@@ -28,7 +41,7 @@ export default async function FeatureDetail({params}:{params:Promise<{slug:strin
     <PageHero eyebrow="Feature module" title={item.title} copy={item.description}/>
     <section className="section"><div className="container grid-2" style={{alignItems:"center"}}>
       <div><h2 className="section-title" style={{fontSize:44}}>What it supports</h2><div className="feature-list" style={{gridTemplateColumns:"1fr"}}>{item.bullets.map(b=><span key={b}>{b}</span>)}</div></div>
-      <div className="feature-preview"><div className="mock-window"><div className="mock-header"><i/><i/><i/></div><div className="mock-lines">{item.bullets.slice(0,4).map(b=><i key={b}/>)}</div></div></div>
+      <FeaturePreview type={previewTypes[slug]}/>
     </div></section>
   </>;
 }

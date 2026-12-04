@@ -1,6 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import DashboardPreview from "@/components/DashboardPreview";
+import ClientBrandPanel from "@/components/ClientBrandPanel";
+import FeaturePreview from "@/components/FeaturePreview";
 
 const features = [
   ["01","Appointment Management","Online booking, rescheduling, cancellation, status tracking and calendar views.","appointments"],
@@ -10,19 +11,6 @@ const features = [
   ["05","Medicines","Searchable medicine database, categories and Excel import.","medicines"],
   ["06","Payments & Revenue","Track payment status, daily collection and revenue reports.","payments"],
 ] as const;
-
-function FeaturePreview({type}:{type:string}) {
-  return (
-    <div className={`feature-preview ${type==="medicines"||type==="patients"?"light-orange":""}`}>
-      <div className="mock-window">
-        <div className="mock-header"><i/><i/><i/></div>
-        {type==="appointments"?(
-          <div className="mock-calendar">{Array.from({length:28}).map((_,i)=><i key={i}/>)}</div>
-        ):<div className="mock-lines"><i/><i/><i/><i/></div>}
-      </div>
-    </div>
-  );
-}
 
 export default function Home() {
   return (
@@ -51,7 +39,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section features-section">
         <div className="container">
           <div className="section-heading">
             <span className="eyebrow">One connected platform</span>
@@ -80,30 +68,28 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" id="clients">
+      <section className="section clients-section" id="clients">
         <div className="container">
           <div className="section-heading"><span className="eyebrow">Real clinic implementations</span><h2 className="section-title">Built for different specialties. Proven in live workflows.</h2></div>
           <article className="client-card card">
-            <div className="client-image"><Image src="/clients/happy-morning-banner.jpg" alt="Happy Morning Piles Clinic" fill style={{objectFit:"cover"}} /></div>
+            <ClientBrandPanel clinic="happy-morning" />
             <div className="client-content">
-              <Image src="/clients/happy-morning.png" alt="Happy Morning logo" width={120} height={72} style={{objectFit:"contain",objectPosition:"left"}} />
               <h3>Happy Morning Piles Clinic</h3>
               <p>Dr. Mahesh Shete · Piles, fissure and fistula treatment · Akurdi, PCMC, Pune</p>
               <div className="tag-row"><span className="pill">Appointments</span><span className="pill">Prescriptions</span><span className="pill">Payments</span></div>
-              <div style={{display:"flex",gap:"10px",flexWrap:"wrap"}}>
+              <div className="client-actions">
                 <Link className="btn btn-lavender" href="/clients/happy-morning">View Case Study</Link>
                 <a className="btn btn-secondary" href="https://happy-morning-piles-clinic.vercel.app/" target="_blank" rel="noopener noreferrer">View Live Website →</a>
               </div>
             </div>
           </article>
           <article className="client-card reverse card">
-            <div className="client-image"><Image src="/clients/gastroworld-banner.webp" alt="Gastroworld Clinic" fill style={{objectFit:"cover"}} /></div>
+            <ClientBrandPanel clinic="gastroworld" />
             <div className="client-content">
-              <Image src="/clients/gastroworld.webp" alt="Gastroworld logo" width={180} height={72} style={{objectFit:"contain",objectPosition:"left"}} />
               <h3>Gastroworld Clinic</h3>
               <p>Dr. Manoj Kolhe · Gastroenterology, hepatology and therapeutic endoscopy · Akurdi, PCMC, Pune</p>
               <div className="tag-row"><span className="pill">Multi-doctor</span><span className="pill">Calendar</span><span className="pill">Revenue</span></div>
-              <div style={{display:"flex",gap:"10px",flexWrap:"wrap"}}>
+              <div className="client-actions">
                 <Link className="btn btn-lavender" href="/clients/gastroworld">View Case Study</Link>
                 <a className="btn btn-secondary" href="https://gastroworldclinic.com" target="_blank" rel="noopener noreferrer">Explore Website →</a>
               </div>
@@ -112,13 +98,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* <section className="section">
-        <div className="container cta-band">
-          <h2>Ready to Transform the Way You Manage Your Clinic?</h2>
-          <p>Discover a smarter way to manage appointments, patients, doctors and everyday clinic operations.</p>
-          <div className="cta-actions"><Link className="btn btn-primary" href="/demo">Book a Free Demo</Link><Link className="btn btn-secondary" href="/contact">Contact Our Team</Link></div>
-        </div>
-      </section> */}
     </>
   );
 }

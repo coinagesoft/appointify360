@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 
 export default function Header() {
@@ -9,7 +10,9 @@ export default function Header() {
     <header className="site-header">
       <div className="container nav-wrap">
         <Link className="brand" href="/" onClick={() => setOpen(false)}>
-          <span className="brand-mark"><small>A</small></span>
+          <span className="brand-mark">
+            <Image src="/logoAppointify.png" alt="" width={48} height={48} />
+          </span>
           <span className="brand-copy">
             <strong>Appointify360</strong>
             <small>Clinic Management Software</small>
